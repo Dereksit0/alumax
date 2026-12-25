@@ -32,10 +32,14 @@ export function Encabezado() {
           type="button"
           aria-expanded={abierto}
           aria-controls="menu-celular"
+          aria-label="Menú"
           onClick={() => setAbierto(!abierto)}
-          className="min-h-12 pr-1 pl-4 font-bold md:hidden"
+          className="group -mr-2.5 flex size-12 flex-col items-center justify-center gap-[5px] md:hidden"
         >
-          {abierto ? "Cerrar" : "Menú"}
+          {/* Tres líneas que se vuelven una X al abrir. */}
+          <span className="h-[3px] w-7 bg-noche transition-transform group-aria-expanded:translate-y-2 group-aria-expanded:rotate-45 motion-reduce:transition-none" />
+          <span className="h-[3px] w-7 bg-noche transition-opacity group-aria-expanded:opacity-0 motion-reduce:transition-none" />
+          <span className="h-[3px] w-7 bg-noche transition-transform group-aria-expanded:-translate-y-2 group-aria-expanded:-rotate-45 motion-reduce:transition-none" />
         </button>
       </div>
 
