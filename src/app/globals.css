@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-azul: #1c579c;
+  --color-noche: #0e2c50;
+  --color-gris: #76838b;
+  --color-gris-texto: #56636c;
+  --color-cristal: #d9e7f4;
+  --color-linea: #c6d3df;
+  --color-whatsapp: #25d366;
+  --font-sans: var(--font-figtree), Arial, sans-serif;
+  --radius-marca: 4px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] leading-[26px] text-noche md:text-[18px] md:leading-[28px];
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :is(a, button, input, summary):focus-visible {
+    outline: 3px solid var(--color-noche);
+    outline-offset: 3px;
+  }
+  .sobre-oscuro :is(a, button):focus-visible {
+    outline-color: #fff;
+  }
+  section[id] {
+    scroll-margin-top: 68px;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility contenedor {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: clamp(20px, 5.55vw, 80px);
+  }
+}
+
+@utility titulo {
+  font-size: 34px;
+  line-height: 38px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+  @media (width >= 48rem) {
+    font-size: clamp(34px, 4vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -1px;
+  }
+}
+
+@utility boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-marca);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 150ms;
+}
+
+@utility boton-azul {
+  @apply boton bg-azul text-white hover:bg-noche;
+}
+
+@utility opcion {
+  border: 1.5px solid var(--color-gris);
+  border-radius: var(--radius-marca);
+  background: #fff;
+  font-weight: 600;
+  &[aria-pressed="true"] {
+    border-color: var(--color-noche);
+    background: var(--color-noche);
+    color: #fff;
+  }
+}
+
+@utility campo {
+  width: 100%;
+  height: 52px;
+  padding-inline: 14px;
+  border: 1.5px solid var(--color-gris);
+  border-radius: var(--radius-marca);
+  background: #fff;
+  font-weight: 400;
+  &::placeholder {
+    color: var(--color-gris-texto);
+    opacity: 1;
+  }
+  @media (width >= 48rem) {
+    height: 56px;
+    padding-inline: 16px;
+  }
+}
